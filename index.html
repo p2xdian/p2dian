@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>翻新包包鉴定服务</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #fef9fb;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    /* 顶部标题区 - 粉色渐变 */
+    .header {
+      background: linear-gradient(135deg, #f8b4d9 0%, #e8a0c7 50%, #d491b8 100%);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.2) 0%, transparent 70%);
+      animation: shimmer 8s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      position: relative;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header .subtitle {
+      font-size: 18px;
+      opacity: 0.95;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.3);
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-top: 15px;
+      backdrop-filter: blur(5px);
+    }
+
+    /* 导航 */
+    .nav {
+      background: white;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 18px;
+      position: sticky;
+      top: 0;
+      box-shadow: 0 2px 15px rgba(216, 145, 184, 0.2);
+      z-index: 100;
+      border-bottom: 2px solid #fce4ec;
+    }
+
+    .nav a {
+      color: #d491b8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .nav a:hover {
+      background: #fce4ec;
+      color: #c2185b;
+      border-color: #f8b4d9;
+      transform: translateY(-2px);
+    }
+
+    /* 内容区 */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 25px 20px;
+    }
+
+    .section {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 20px rgba(216, 145, 184, 0.12);
+      border: 1px solid #fce4ec;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(216, 145, 184, 0.18);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #4a4a4a;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      background: linear-gradient(180deg, #f8b4d9 0%, #d491b8 100%);
+      border-radius: 3px;
+    }
+
+    /* 重点高亮框 */
+    .highlight-box {
+      background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 100%);
+      border-left: 5px solid #f48fb1;
+      padding: 20px;
+      border-radius: 0 12px 12px 0;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .highlight-box .title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #c2185b;
+      margin-bottom: 8px;
+    }
+
+    .highlight-box .content {
+      font-size: 15px;
+      color: #555;
+    }
+
+    .highlight-box.danger {
+      background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
+      border-left-color: #ff9800;
+    }
+
+    .highlight-box.danger .title {
+      color: #e65100;
+    }
+
+    .highlight-box.success {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      border-left-color: #4caf50;
+    }
+
+    .highlight-box.success .title {
+      color: #2e7d32;
+    }
+
+    .highlight-box.blue {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      border-left-color: #2196f3;
+    }
+
+    .highlight-box.blue .title {
+      color: #1565c0;
+    }
+
+    /* 平台卡片 */
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .platform-card {
+      background: linear-gradient(145deg, #ffffff 0%, #fef9fb 100%);
+      border: 2px solid #fce4ec;
+      border-radius: 16px;
+      padding: 25px 15px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .platform-card:hover {
+      border-color: #f48fb1;
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(244, 143, 177, 0.25);
+    }
+
+    .platform-card.featured {
+      border-color: #f48fb1;
+      background: linear-gradient(145deg, #fce4ec 0%, #f8bbd0 100%);
+    }
+
+    .platform-card .name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #4a4a4a;
+    }
+
+    .platform-card .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .tag-success {
+      background: linear-gradient(135deg, #81c784 0%, #4caf50 100%);
+      color: white;
+      box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3);
+    }
+
+    .tag-try {
+      background: linear-gradient(135deg, #ffb74d 0%, #ff9800 100%);
+      color: white;
+      box-shadow: 0 3px 10px rgba(255, 152, 0, 0.3);
+    }
+
+    /* 流程步骤 */
+    .steps {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 35px;
+      top: 60px;
+      bottom: 40px;
+      width: 3px;
+      background: linear-gradient(180deg, #f8b4d9 0%, #d491b8 100%);
+      border-radius: 2px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 18px 0;
+      position: relative;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #f8b4d9 0%, #d491b8 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 15px rgba(216, 145, 184, 0.4);
+    }
+
+    .step-content {
+      flex: 1;
+      background: #fef9fb;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #fce4ec;
+    }
+
+    .step-content h4 {
+      font-size: 17px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #4a4a4a;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* 列表项 */
+    .check-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .check-list li {
+      padding: 10px 0;
+      padding-left: 32px;
+      position: relative;
+      font-size: 15px;
+      border-bottom: 1px dashed #fce4ec;
+    }
+
+    .check-list li:last-child {
+      border-bottom: none;
+    }
+
+    .check-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, #f8b4d9 0%, #d491b8 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .warning-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .warning-list li {
+      padding: 10px 0;
+      padding-left: 32px;
+      position: relative;
+      font-size: 15px;
+      color: #c62828;
+      font-weight: 500;
+    }
+
+    .warning-list li::before {
+      content: '!';
+      position: absolute;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, #ff8a80 0%, #ff5252 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1;
+      box-shadow: 0 2px 8px rgba(255, 82, 82, 0.3);
+    }
+
+    /* ========== 图片排版系统 ========== */
+
+    /* Logo 三列展示 (图1-3) */
+    .img-grid-logos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin: 25px 0;
+    }
+
+    .img-grid-logos img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid #fce4ec;
+      background: #fef9fb;
+      padding: 15px;
+      transition: all 0.3s;
+    }
+
+    .img-grid-logos img:hover {
+      border-color: #f48fb1;
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(216, 145, 184, 0.2);
+    }
+
+    /* 拼图对比展示 (图4-6) - 两列，完整显示不裁切 */
+    .img-grid-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 25px 0;
+    }
+
+    .img-grid-compare img {
+      width: 100%;
+      height: auto;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid #fce4ec;
+      background: #fef9fb;
+      transition: all 0.3s;
+    }
+
+    .img-grid-compare img:hover {
+      border-color: #f48fb1;
+      transform: scale(1.01);
+      box-shadow: 0 8px 25px rgba(216, 145, 184, 0.25);
+    }
+
+    /* 鉴定点/实拍展示 (图7-13) - 两列，完整显示不裁切 */
+    .img-grid-large {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 25px 0;
+    }
+
+    .img-grid-large img {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid #fce4ec;
+      background: #fef9fb;
+      transition: all 0.3s;
+    }
+
+    .img-grid-large img:hover {
+      border-color: #f48fb1;
+      transform: scale(1.01);
+      box-shadow: 0 8px 30px rgba(216, 145, 184, 0.25);
+    }
+
+    /* 图片标签说明 */
+    .img-label {
+      text-align: center;
+      font-size: 13px;
+      color: #999;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    .img-item {
+      text-align: center;
+    }
+
+    /* 联系方式 */
+    .contact {
+      background: linear-gradient(135deg, #f8b4d9 0%, #d491b8 100%);
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+
+    .contact::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .contact .section-title {
+      color: white;
+      justify-content: center;
+    }
+
+    .contact .section-title::before {
+      background: white;
+    }
+
+    .contact-box {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-label {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .contact-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: white;
+      color: #d491b8;
+      padding: 14px 35px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* 价格标签 */
+    .price-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff8a80 0%, #ff5252 100%);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 8px 0;
+      box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .header {
+        padding: 40px 15px;
+      }
+
+      .header h1 {
+        font-size: 26px;
+      }
+
+      .header .subtitle {
+        font-size: 16px;
+      }
+
+      .nav {
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .nav a {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+
+      .section {
+        padding: 22px 18px;
+      }
+
+      .platforms {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-value {
+        font-size: 22px;
+      }
+
+      /* 流程响应式 */
+      .process-step {
+        gap: 15px;
+      }
+
+      .step-circle {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+      }
+
+      .step-body {
+        padding: 15px;
+      }
+
+      .step-title {
+        font-size: 16px;
+      }
+
+      .step-example {
+        padding: 15px;
+      }
+
+      /* 图片网格响应式 */
+      .img-grid-logos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .img-grid-logos img {
+        height: 100px;
+      }
+
+      .img-grid-compare,
+      .img-grid-large {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .img-grid-compare img,
+      .img-grid-large img {
+        height: auto;
+        max-height: 400px;
+      }
+    }
+
+    /* 流程步骤样式 */
+    .process-flow {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .process-step {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      width: 50px;
+    }
+
+    .step-circle {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #f8b4d9 0%, #d491b8 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 15px rgba(216, 145, 184, 0.4);
+      flex-shrink: 0;
+    }
+
+    .step-circle.circle-core {
+      background: linear-gradient(135deg, #ff8a80 0%, #ff5252 100%);
+      box-shadow: 0 4px 20px rgba(255, 82, 82, 0.5);
+      animation: pulse-core 2s infinite;
+    }
+
+    .step-circle.circle-last {
+      background: linear-gradient(135deg, #81c784 0%, #4caf50 100%);
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+    }
+
+    @keyframes pulse-core {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .step-line {
+      width: 3px;
+      flex: 1;
+      background: linear-gradient(180deg, #f8b4d9 0%, #d491b8 100%);
+      margin-top: 10px;
+      border-radius: 2px;
+    }
+
+    .step-body {
+      flex: 1;
+      background: #fef9fb;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #fce4ec;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+
+    .step-body:hover {
+      border-color: #f8b4d9;
+      box-shadow: 0 4px 15px rgba(216, 145, 184, 0.15);
+    }
+
+    .body-core {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+      border: 2px solid #ff5252;
+      box-shadow: 0 4px 20px rgba(255, 82, 82, 0.15);
+    }
+
+    .body-core:hover {
+      border-color: #ff1744;
+      box-shadow: 0 6px 25px rgba(255, 82, 82, 0.25);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4a4a4a;
+    }
+
+    .step-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag-start {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .tag-important {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .tag-core {
+      background: linear-gradient(135deg, #ff8a80 0%, #ff5252 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(255, 82, 82, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    .tag-success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .step-detail {
+      background: #fff8e1;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      border-left: 3px solid #ff9800;
+    }
+
+    .detail-title {
+      font-weight: 700;
+      color: #e65100;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .step-detail p {
+      font-size: 13px;
+      color: #666;
+      margin: 0;
+    }
+
+    .step-example {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+      border: 1px solid #ffcdd2;
+    }
+
+    .example-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #c62828;
+      margin-bottom: 15px;
+    }
+
+    .example-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .example-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: #fafafa;
+      border-radius: 8px;
+      align-items: flex-start;
+    }
+
+    .ex-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .example-item > div {
+      flex: 1;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .step-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .feature-item {
+      padding: 10px 15px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #555;
+      text-align: center;
+    }
+
+    .feature-item.highlight-feature {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      color: #2e7d32;
+      font-weight: 700;
+      border: 1px solid #a5d6a7;
+    }
+
+    @media (max-width: 600px) {
+      .step-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 锚点偏移 */
+    section[id] {
+      scroll-margin-top: 70px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部标题 -->
+  <header class="header">
+    <h1>👜 翻新包包鉴定服务</h1>
+    <p class="subtitle">正品包包，拼图鉴定，质保一年。</p>
+    <span class="badge">💎 一对一服务 · 不通过全额退</span>
+  </header>
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <a href="#service">服务内容</a>
+    <a href="#flow">鉴定流程</a>
+    <a href="#notice">注意事项</a>
+    <a href="#contact">联系我们</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- 服务内容 -->
+    <section id="service" class="section">
+      <h2 class="section-title">✅ 我们包过的平台</h2>
+      
+      <p style="color: #444; font-size: 17px; margin-bottom: 30px; line-height: 1.9; font-weight: 500; background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 100%); padding: 25px; border-radius: 14px; border-left: 5px solid #f48fb1;">
+        翻新包包鉴定点不完整，涉及到拼图，所以比较麻烦。很多私人看的不给过，很多平台直接不给看。<strong style="color: #c2185b; font-size: 18px;">我们为您提供以下平台包过服务：</strong>
+      </p>
+
+      <!-- 重点平台：优奢 -->
+      <div style="background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 100%); border: 3px solid #4caf50; border-radius: 20px; padding: 35px 30px; text-align: center; position: relative; overflow: hidden; margin-bottom: 25px;">
+        <div style="position: absolute; top: 15px; right: 15px; background: #4caf50; color: white; padding: 5px 15px; border-radius: 15px; font-size: 12px; font-weight: 700;">官方资质</div>
+        <div style="font-size: 32px; font-weight: 800; color: #2e7d32; margin-bottom: 20px;">优奢</div>
+        
+        <!-- 错位排版：左边大图+文字 + 右边小图 -->
+        <div style="display: flex; gap: 20px; margin: 20px 0; align-items: stretch;">
+          <!-- 左边大图+文字 -->
+          <div style="flex: 3; display: flex; flex-direction: column; gap: 15px;">
+            <img src="img1.jpg" alt="优奢平台-图1" style="width: 100%; flex: 1; object-fit: contain; border-radius: 12px; background: white; padding: 10px; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);">
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 12px 15px; border-radius: 10px; text-align: center; border: 2px solid #4caf50; height: 60px; display: flex; flex-direction: column; justify-content: center;">
+              <div style="font-weight: 800; color: #1b5e20; font-size: 16px; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                <span style="background: #4caf50; color: white; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;">✓</span>
+                中检认证线上平台
+              </div>
+              <div style="font-size: 12px; color: #2e7d32; font-weight: 600; letter-spacing: 0.5px;">专业鉴定 · 权威认证</div>
+            </div>
+          </div>
+          <!-- 右边小图 -->
+          <div style="flex: 2;">
+            <img src="img2.jpg" alt="优奢平台-图2" style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px; background: white; padding: 10px; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);">
+          </div>
+        </div>
+        
+        <div style="display: inline-block; background: linear-gradient(135deg, #81c784 0%, #4caf50 100%); color: white; padding: 12px 30px; border-radius: 25px; font-size: 18px; font-weight: 700; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);">
+          ✓ 包过
+        </div>
+      </div>
+
+      <!-- 重点平台：红布林 -->
+      <div style="background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 100%); border: 3px solid #4caf50; border-radius: 20px; padding: 35px 30px; text-align: center; position: relative; overflow: hidden; margin-bottom: 25px;">
+        <div style="position: absolute; top: 15px; right: 15px; background: #4caf50; color: white; padding: 5px 15px; border-radius: 15px; font-size: 12px; font-weight: 700;">官方资质</div>
+        <div style="font-size: 32px; font-weight: 800; color: #2e7d32; margin-bottom: 20px;">红布林</div>
+        <div style="margin: 20px 0;">
+          <img src="img3.jpg" alt="红布林平台" style="width: 100%; height: 320px; object-fit: contain; border-radius: 12px; background: white; padding: 10px; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);">
+        </div>
+        <div style="display: inline-block; background: linear-gradient(135deg, #81c784 0%, #4caf50 100%); color: white; padding: 12px 30px; border-radius: 25px; font-size: 18px; font-weight: 700; box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);">
+          ✓ 包过
+        </div>
+      </div>
+
+      <!-- 次要平台：得物 -->
+      <div style="background: linear-gradient(145deg, #fff8e1 0%, #fff3cd 100%); border: 2px solid #ff9800; border-radius: 16px; padding: 25px;">
+        <div style="display: flex; align-items: center; gap: 25px; margin-bottom: 15px;">
+          <div style="flex-shrink: 0;">
+            <img src="img18.jpg" alt="得物平台" style="width: 120px; height: 120px; object-fit: contain; border-radius: 10px; background: white; padding: 8px; box-shadow: 0 2px 10px rgba(255, 152, 0, 0.2);">
+          </div>
+          <div style="flex: 1;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+              <span style="font-size: 22px; font-weight: 700; color: #e65100;">得物</span>
+              <span style="background: linear-gradient(135deg, #ffb74d 0%, #ff9800 100%); color: white; padding: 5px 15px; border-radius: 15px; font-size: 12px; font-weight: 700;">○ 尝试</span>
+            </div>
+            <p style="color: #666; font-size: 14px; margin: 0;"></p>
+          </div>
+        </div>
+        <div style="background: #fff; padding: 20px; border-radius: 12px; border-left: 4px solid #ff9800; margin-top: 15px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <span style="font-size: 20px;">⚠️</span>
+            <strong style="color: #e65100; font-size: 15px;">得物查拼图很严格，现在有AI图库对比</strong>
+          </div>
+          <p style="color: #666; font-size: 14px; margin: 0; line-height: 1.7;">
+            您上传过的图在它的图库大概都有个存档，再次上传如果识别到同一个图多次上传，就很容易打回，直接打回就显示整体不通过。这个示例就在下面：
+          </p>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 25px;">
+        <div class="title">💡 温馨提示</div>
+        <div class="content">我们家给您包优奢平台、红布林平台。得物不能包过，可以给您尝试一下，因为得物查拼图很严格。</div>
+      </div>
+    </section>
+
+    <!-- 鉴定流程 -->
+    <section id="flow" class="section">
+      <h2 class="section-title">📋 鉴定流程</h2>
+
+      <!-- 流程步骤 -->
+      <div class="process-flow">
+        <!-- 步骤1 -->
+        <div class="process-step">
+          <div class="step-left">
+            <div class="step-circle">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-header">
+              <span class="step-title">客户收到包包后联系我们</span>
+              <span class="step-tag tag-start">开始</span>
+            </div>
+            <p class="step-desc">您收到快递以后可以联系咱家售后。为您提供1对1的服务呢！</p>
+          </div>
+        </div>
+
+        <!-- 步骤2 -->
+        <div class="process-step">
+          <div class="step-left">
+            <div class="step-circle">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-header">
+              <span class="step-title">发送拍照示例图</span>
+              <span class="step-tag tag-important">关键</span>
+            </div>
+            <p class="step-desc">我这边把拍照示例图发给您，告诉您需要拍哪些地方</p>
+            <div class="step-detail">
+              <div class="detail-title">📌 不同的包包鉴定点不同</div>
+              <p>大概拍哪些角度、拍多少个点，每个包都有对应的示例。您只需要对照着拍就行</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤3 -->
+        <div class="process-step">
+          <div class="step-left">
+            <div class="step-circle">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-header">
+              <span class="step-title">客户按示例拍完发给我</span>
+            </div>
+            <p class="step-desc">您按照示例图拍完后发给我，我来检查是否拍齐全、是否拍清楚</p>
+          </div>
+        </div>
+
+        <!-- 步骤4 - 核心重点 -->
+        <div class="process-step step-core">
+          <div class="step-left">
+            <div class="step-circle circle-core">4</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body body-core">
+            <div class="step-header">
+              <span class="step-title">补齐缺少鉴定点</span>
+              <span class="step-tag tag-core">核心</span>
+            </div>
+            <p class="step-desc">根据包包具体的<strong>产地</strong>和<strong>年份</strong>，把翻新过的地方（即缺少鉴定点的地方）补齐</p>
+            <div class="step-example">
+              <div class="example-title">💡 具体怎么拼？</div>
+              <div class="example-list">
+                <div class="example-item">
+                  <span class="ex-icon">🔧</span>
+                  <div>
+                    <strong>五金翻新：</strong>除五金外，其他部位上传客户到手实拍图，五金我根据包包产地和年份匹配<strong>同产地同年份的五金</strong>，配合实拍图一起上传
+                  </div>
+                </div>
+                <div class="example-item">
+                  <span class="ex-icon">🏷️</span>
+                  <div>
+                    <strong>MCM白标/内里更换：</strong>拼内标编码，同样按产地年份匹配补齐
+                  </div>
+                </div>
+                <div class="example-item">
+                  <span class="ex-icon">📋</span>
+                  <div>
+                    <strong>翻新地方不同，拼的地方也不同</strong>，实际根据翻新了哪些地方来决定拼哪些地方
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤5 -->
+        <div class="process-step">
+          <div class="step-left">
+            <div class="step-circle circle-last">5</div>
+          </div>
+          <div class="step-body">
+            <div class="step-header">
+              <span class="step-title">上传鉴定</span>
+              <span class="step-tag tag-success">透明</span>
+            </div>
+            <p class="step-desc">所有过程和报告均透明，出结果后均看得到</p>
+            <div class="step-features">
+              <div class="feature-item">✓ 上传了哪些图，客户看得见</div>
+              <div class="feature-item">✓ 一共多少图，一清二楚</div>
+              <div class="feature-item">✓ <strong>优奢编码可查询</strong></div>
+              <div class="feature-item highlight-feature">💎 <strong>一包一证一码</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图4-6: 拼图前后对比 -->
+      <div class="img-grid-large">
+        <div class="img-item">
+          <img src="img4.jpg" alt="拼图对比-图1">
+          <div class="img-label">拼图处理示例 1</div>
+        </div>
+        <div class="img-item">
+          <img src="img5.png" alt="拼图对比-图2">
+          <div class="img-label">拼图处理示例 2</div>
+        </div>
+        <div class="img-item">
+          <img src="img6.png" alt="拼图对比-图3">
+          <div class="img-label">拼图处理示例 3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 注意事项 -->
+    <section id="notice" class="section">
+      <h2 class="section-title">⚠️ 拼图的重要性</h2>
+      
+      <div class="highlight-box danger">
+        <div class="title">🚨 关键提醒</div>
+        <div class="content">
+          <ul class="check-list" style="margin: 0;">
+            <li>一个包包可能有 <strong>20个鉴定点</strong>，每个都必须上传</li>
+            <li>缺一张图 = <strong style="color: #c62828;">不通过</strong></li>
+            <li>一处不符合正品工艺 = <strong style="color: #c62828;">不通过</strong></li>
+            <li>鉴定过程中发现缺少会让补图，不补则无法鉴定</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 25px; margin-bottom: 15px; font-size: 18px; font-weight: 700; color: #4a4a4a;">如果因为不拼图直接上传其他平台导致不通过然后退货</h3>
+      
+      <ul class="warning-list">
+        <li>闲鱼/小红书/淘宝鉴定师只看不完整 → 直接不通过</li>
+        <li>结果不通过还要承担退货运费</li>
+        <li>需要自负鉴定费与发货运费则，发货运费一般为40元（含打包+邮费）。不同包型价格有所不同。</li>
+      </ul>
+
+      <div class="highlight-box danger" style="margin-top: 25px;">
+        <div class="title">🔍 正规鉴定原理</div>
+        <div class="content">
+          正规流程鉴定：包包所有地方一起查看，别人不会管你是啥情况。如果查看不完整或者缺少鉴定点，不管你是故意不给别人看完全还是包包更换过配件导致鉴定点缺少，只要出现查看不完整或者缺少直接就是不通过。这和线下送验货宝或者中检原理一样。
+        </div>
+      </div>
+
+      <!-- 图7-9: 鉴定点说明 -->
+      <div class="img-grid-large">
+        <div class="img-item">
+          <img src="img7.jpg" alt="鉴定点说明-图1">
+          <div class="img-label">鉴定点示例 1</div>
+        </div>
+        <div class="img-item">
+          <img src="img8.jpg" alt="鉴定点说明-图2">
+          <div class="img-label">鉴定点示例 2</div>
+        </div>
+        <div class="img-item">
+          <img src="img9.jpg" alt="鉴定点说明-图3">
+          <div class="img-label">鉴定点示例 3</div>
+        </div>
+        <div class="img-item">
+          <img src="img13.jpg" alt="鉴定点说明-图4">
+          <div class="img-label">鉴定点示例 4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 假鉴定师风险警示板块 -->
+    <section id="fake-appraiser" class="section">
+      <h2 class="section-title">🚨 警惕！社交平台假鉴定师横行</h2>
+      
+      <p style="color: #666; font-size: 15px; margin-bottom: 20px;">
+        闲鱼、小红书等社交平台很多所谓"鉴定师" <strong style="color: #c62828; font-size: 18px;">不具备鉴定资质，均未获得相关资质</strong>。正规鉴定都需要看完整部位，而 <strong style="color: #c62828; font-size: 18px;">只看部位就能给结果的均是骗鉴定费的</strong>！
+      </p>
+
+      <p style="color: #666; font-size: 15px; margin-bottom: 20px;">
+        这些人抓住了您 <strong style="color: #c62828; font-size: 17px;">翻新后鉴定点确实无法找他们追责</strong> 的漏洞，<strong style="color: #c62828; font-size: 17px;">有恃无恐的骗鉴定费</strong>！
+      </p>
+
+      <div class="img-grid-large">
+        <div class="img-item">
+          <img src="img14.png" alt="假鉴定师-图1">
+          <div class="img-label">社交平台假鉴定师示例 1</div>
+        </div>
+        <div class="img-item">
+          <img src="img15.png" alt="假鉴定师-图2">
+          <div class="img-label">社交平台假鉴定师示例 2</div>
+        </div>
+        <div class="img-item">
+          <img src="img16.png" alt="假鉴定师-图3">
+          <div class="img-label">社交平台假鉴定师示例 3</div>
+        </div>
+        <div class="img-item">
+          <img src="img17.png" alt="假鉴定师-图4">
+          <div class="img-label">社交平台假鉴定师示例 4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 到手实拍说明 -->
+    <section id="realphoto" class="section">
+      <h2 class="section-title">📷 为啥需要到手后再用实拍图过鉴定呢？</h2>
+      
+      <div class="highlight-box blue">
+        <div class="title">🛡️ 防止AB货，保证您的权益</div>
+        <div class="content">到手实拍图过鉴定是为了防止AB货，保证您到手的一定是包过鉴定的正品！我们每一件包包都经过专业拼图鉴定，确保正品品质，让您放心购买。</div>
+      </div>
+
+      <!-- 图10-12: 到手实拍 -->
+      <div class="img-grid-large">
+        <div class="img-item">
+          <img src="img10.jpg" alt="到手实拍-图1">
+          <div class="img-label">到手实拍示例 1</div>
+        </div>
+        <div class="img-item">
+          <img src="img11.jpg" alt="到手实拍-图2">
+          <div class="img-label">到手实拍示例 2</div>
+        </div>
+        <div class="img-item">
+          <img src="img12.jpg" alt="到手实拍-图3">
+          <div class="img-label">到手实拍示例 3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title">📞 联系我们</h2>
+      
+      <div class="contact-box">
+        <div class="contact-label">微信号</div>
+        <div class="contact-value" id="wechat-text">选款下单—客服微信：P2dian<br>包包鉴定—售后微信：SPZM1111</div>
+        <a href="#" class="contact-btn" onclick="copyWechat()">📋 一键复制微信号</a>
+      </div>
+
+      <div style="margin-top: 25px; padding: 18px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 13px; opacity: 0.95; position: relative; z-index: 2;">
+        <p>💡 <strong>温馨提示：</strong></p>
+        <p style="margin-top: 8px;">本文档仅供客户介绍使用，所有流程和服务以实际沟通为准。</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // 平滑滚动
+    document.querySelectorAll('.nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // 复制微信号
+    function copyWechat() {
+      const wechat = document.getElementById('wechat-text').innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(wechat).then(() => {
+          alert('微信号已复制：' + wechat);
+        });
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = wechat;
+        document.body.appendChild(texta);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert('微信号已复制：' + wechat);
+      }
+    }
+  </script>
+
+</body>
+</html>
