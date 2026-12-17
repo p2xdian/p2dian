@@ -1222,9 +1222,8 @@
       <h2 class="section-title">📞 联系我们</h2>
       
       <div class="contact-box">
-        <div class="contact-label">微信号</div>
-        <div class="contact-value" id="wechat-text">选款下单—客服微信：P2dian<br>包包鉴定—售后微信：SPZM1111</div>
-        <a href="#" class="contact-btn" onclick="copyWechat()">📋 一键复制微信号</a>
+        <div class="contact-label">联系我们</div>
+        <div class="contact-value" id="wechat-text">任何不了解请联系客服</div>
       </div>
 
       <div style="margin-top: 25px; padding: 18px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 13px; opacity: 0.95; position: relative; z-index: 2;">
@@ -1246,24 +1245,6 @@
         }
       });
     });
-
-    // 复制微信号
-    function copyWechat() {
-      const wechat = document.getElementById('wechat-text').innerText;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(wechat).then(() => {
-          alert('微信号已复制：' + wechat);
-        });
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = wechat;
-        document.body.appendChild(texta);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        alert('微信号已复制：' + wechat);
-      }
-    }
   </script>
 
 </body>
